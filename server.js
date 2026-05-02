@@ -27,31 +27,19 @@ if (config.trustProxy) {
 
 app.disable("x-powered-by");
 
-const corsOptions = {
-  origin(origin, callback) {
-    if (!origin) return callback(null, true);
-    if (
-      config.cors.origins.includes("*") ||
-      config.cors.origins.includes(origin)
-    ) {
-      return callback(null, true);
-    }
-
-    return callback(
-      new AppError(403, "CORS_ORIGIN_DENIED", "Origin is not allowed by CORS."),
-    );
-  },
-  credentials: config.cors.credentials,
-};
-
 app.use(requestId);
 app.use(
   helmet({
     contentSecurityPolicy: config.swagger.enabled ? false : undefined,
   }),
 );
+app.use(
+  cors({
+    origin: true,
+    credentials: true,
+  }),
+);
 
-app.use(cors(corsOptions));
 app.use(express.json({ limit: "1mb" }));
 app.use(apiLimiter);
 
