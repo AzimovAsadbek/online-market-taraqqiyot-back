@@ -5,7 +5,7 @@ import swaggerUi from "swagger-ui-express";
 import { config } from "./config/config.js";
 import { swaggerSpec } from "./docs/swagger.js";
 import { errorHandler, notFound } from "./middleware/errorHandler.js";
-import { apiLimiter } from "./middleware/rateLimit.js";
+// import { apiLimiter } from "./middleware/rateLimit.js";
 import { requestId } from "./middleware/requestId.js";
 import adminRoutes from "./routes/admin.js";
 import authRoutes from "./routes/auth.js";
@@ -41,7 +41,7 @@ app.use(
 );
 
 app.use(express.json({ limit: "1mb" }));
-app.use(apiLimiter);
+// app.use(apiLimiter);
 
 if (config.swagger.enabled) {
   app.get("/api/docs.json", (req, res) => {
